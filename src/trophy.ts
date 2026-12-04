@@ -1,5 +1,17 @@
-import { getNextRankBar, getTrophyIcon } from "./icons.ts";
-import { abridgeScore, CONSTANTS, RANK, RANK_ORDER } from "./utils.ts";
+import {
+  getModernNextRankBar,
+  getModernRankDefs,
+  getModernTrophyIcon,
+  getNextRankBar,
+  getTrophyIcon,
+} from "./icons.ts";
+import {
+  abridgeScore,
+  CONSTANTS,
+  RANK,
+  RANK_ORDER,
+  TrophyStyle,
+} from "./utils.ts";
 import { Theme } from "./theme.ts";
 
 class RankCondition {
@@ -65,7 +77,18 @@ export class Trophy {
     panelSize = CONSTANTS.DEFAULT_PANEL_SIZE,
     noBackground = CONSTANTS.DEFAULT_NO_BACKGROUND,
     noFrame = CONSTANTS.DEFAULT_NO_FRAME,
+    style: TrophyStyle = CONSTANTS.DEFAULT_STYLE,
   ): string {
+    if (style === "modern") {
+      return this.renderModern(
+        theme,
+        x,
+        y,
+        panelSize,
+        noBackground,
+        noFrame,
+      );
+    }
     const { BACKGROUND: PRIMARY, TITLE: SECONDARY, TEXT, NEXT_RANK_BAR } =
       theme;
     const nextRankBar = getNextRankBar(
@@ -98,6 +121,62 @@ export class Trophy {
           <text x="50%" y="18" text-anchor="middle" font-family="Segoe UI,Helvetica,Arial,sans-serif,Apple Color Emoji,Segoe UI Emoji" font-weight="bold" font-size="13" fill="${SECONDARY}">${this.title}</text>
           <text x="50%" y="85" text-anchor="middle" font-family="Segoe UI,Helvetica,Arial,sans-serif,Apple Color Emoji,Segoe UI Emoji" font-weight="bold" font-size="10.5" fill="${TEXT}">${this.topMessage}</text>
           <text x="50%" y="97" text-anchor="middle" font-family="Segoe UI,Helvetica,Arial,sans-serif,Apple Color Emoji,Segoe UI Emoji" font-weight="bold" font-size="10" fill="${TEXT}">${this.bottomMessage}</text>
+          ${nextRankBar}
+        </svg>
+        `;
+  }
+  private renderModern(
+    theme: Theme,
+    x = 0,
+    y = 0,
+    panelSize = CONSTANTS.DEFAULT_PANEL_SIZE,
+    noBackground = CONSTANTS.DEFAULT_NO_BACKGROUND,
+    noFrame = CONSTANTS.DEFAULT_NO_FRAME,
+  ): string {
+    const { BACKGROUND: PRIMARY, TITLE: SECONDARY, TEXT, NEXT_RANK_BAR } =
+      theme;
+    const rankKey = this.rank === RANK.UNKNOWN ? "unknown" : this.rank;
+    const nextRankBar = getModernNextRankBar(
+      this.title,
+      this.calculateNextRankPercentage(),
+      NEXT_RANK_BAR,
+    );
+    return `
+        <svg
+          x="${x}"
+          y="${y}"
+          width="${panelSize}"
+          height="${panelSize}"
+          viewBox="0 0 ${panelSize} ${panelSize}"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          ${getModernRankDefs(theme, this.rank)}
+          <rect
+            x="0.5"
+            y="0.5"
+            rx="12"
+            width="${panelSize - 1}"
+            height="${panelSize - 1}"
+            fill="${PRIMARY}"
+            fill-opacity="${noBackground ? "0" : "1"}"
+            stroke="${SECONDARY}"
+            stroke-opacity="${noFrame ? "0" : "0.18"}"
+            stroke-width="1"
+          />
+          <rect
+            x="1"
+            y="1"
+            rx="11.5"
+            width="${panelSize - 2}"
+            height="24"
+            fill="url(#modern-rank-${rankKey})"
+            fill-opacity="${noBackground ? "0" : "0.07"}"
+          />
+          ${getModernTrophyIcon(theme, this.rank, false)}
+          <text x="55" y="16" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-weight="600" font-size="10.5" fill="${SECONDARY}">${this.title}</text>
+          <text x="55" y="82" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-weight="600" font-size="9" fill="${TEXT}">${this.topMessage}</text>
+          <text x="55" y="93" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-weight="500" font-size="8.5" opacity="0.75" fill="${TEXT}">${this.bottomMessage}</text>
           ${nextRankBar}
         </svg>
         `;

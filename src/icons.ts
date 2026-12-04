@@ -156,3 +156,171 @@ export const getTrophyIcon = (theme: Theme, rank = RANK.UNKNOWN) => {
   </svg>
   `;
 };
+
+interface ModernRankPalette {
+  rankColor: string;
+  gradientId: string;
+  tintId: string;
+  gradientStops: string;
+}
+
+const getModernRankPalette = (
+  theme: Theme,
+  rank = RANK.UNKNOWN,
+): ModernRankPalette => {
+  const rankKey = rank === RANK.UNKNOWN ? "unknown" : rank;
+  const gradientId = `modern-rank-${rankKey}`;
+  const tintId = `modern-tint-${rankKey}`;
+
+  if (rank === RANK.SECRET) {
+    return {
+      rankColor: theme.SECRET_RANK_TEXT,
+      gradientId,
+      tintId,
+      gradientStops: `
+        <stop offset="0%" stop-color="${theme.SECRET_RANK_1}"/>
+        <stop offset="50%" stop-color="${theme.SECRET_RANK_2}"/>
+        <stop offset="100%" stop-color="${theme.SECRET_RANK_3}"/>
+      `,
+    };
+  }
+
+  let baseColor = theme.DEFAULT_RANK_BASE;
+  let shadowColor = theme.DEFAULT_RANK_SHADOW;
+  let rankColor = theme.DEFAULT_RANK_TEXT;
+
+  if (rank.slice(0, 1) === RANK.S) {
+    baseColor = theme.S_RANK_BASE;
+    shadowColor = theme.S_RANK_SHADOW;
+    rankColor = theme.S_RANK_TEXT;
+  } else if (rank.slice(0, 1) === RANK.A) {
+    baseColor = theme.A_RANK_BASE;
+    shadowColor = theme.A_RANK_SHADOW;
+    rankColor = theme.A_RANK_TEXT;
+  } else if (rank === RANK.B) {
+    baseColor = theme.B_RANK_BASE;
+    shadowColor = theme.B_RANK_SHADOW;
+    rankColor = theme.B_RANK_TEXT;
+  }
+
+  return {
+    rankColor,
+    gradientId,
+    tintId,
+    gradientStops: `
+      <stop offset="0%" stop-color="${baseColor}"/>
+      <stop offset="100%" stop-color="${shadowColor}"/>
+    `,
+  };
+};
+
+export const getModernRankDefs = (
+  theme: Theme,
+  rank = RANK.UNKNOWN,
+): string => {
+  const { gradientId, tintId, gradientStops } = getModernRankPalette(
+    theme,
+    rank,
+  );
+  return `
+    <defs>
+      <linearGradient id="${gradientId}" x1="0%" y1="0%" x2="100%" y2="100%">
+        ${gradientStops}
+      </linearGradient>
+      <linearGradient id="${tintId}" x1="0%" y1="0%" x2="0%" y2="100%">
+        ${gradientStops}
+      </linearGradient>
+    </defs>
+  `;
+};
+
+export const getModernTrophyIcon = (
+  theme: Theme,
+  rank = RANK.UNKNOWN,
+  includeDefs = true,
+): string => {
+  const { rankColor, gradientId } = getModernRankPalette(theme, rank);
+  const defs = includeDefs ? getModernRankDefs(theme, rank) : "";
+
+  const emblemVector = rank === RANK.SECRET
+    ? `
+      <path d="M55 31L57.6 38.4L65 41L57.6 43.6L55 51L52.4 43.6L45 41L52.4 38.4Z" fill="url(#${gradientId})"/>
+      <circle cx="47.5" cy="34.5" r="1.2" fill="url(#${gradientId})" opacity="0.8"/>
+      <circle cx="62.5" cy="47.5" r="1.2" fill="url(#${gradientId})" opacity="0.8"/>
+    `
+    : `
+      <g transform="translate(43, 29.5)">
+        <path d="M7.5 4.5H16.5V9.5C16.5 12.1 14.5 14.2 12 14.2C9.5 14.2 7.5 12.1 7.5 9.5V4.5Z" fill="url(#${gradientId})"/>
+        <path d="M7.5 6H5.5C4.7 6 4 6.7 4 7.5V8.5C4 9.9 5.1 11 6.5 11H7.6M16.5 6H18.5C19.3 6 20 6.7 20 7.5V8.5C20 9.9 18.9 11 17.5 11H16.4" stroke="url(#${gradientId})" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+        <path d="M12 14.2V17.2M9 17.2H15M8 19.2H16" stroke="url(#${gradientId})" stroke-width="1.6" stroke-linecap="round"/>
+      </g>
+    `;
+
+  const tierAccents =
+    rank !== RANK.SECRET && rank !== RANK.UNKNOWN && rank.length > 1
+      ? rank.length === 2
+        ? `<circle cx="31" cy="42" r="1.5" fill="url(#${gradientId})" opacity="0.7"/>
+           <circle cx="79" cy="42" r="1.5" fill="url(#${gradientId})" opacity="0.7"/>`
+        : `<circle cx="29" cy="40" r="1.4" fill="url(#${gradientId})" opacity="0.75"/>
+           <circle cx="32" cy="45" r="1.1" fill="url(#${gradientId})" opacity="0.55"/>
+           <circle cx="81" cy="40" r="1.4" fill="url(#${gradientId})" opacity="0.75"/>
+           <circle cx="78" cy="45" r="1.1" fill="url(#${gradientId})" opacity="0.55"/>`
+      : "";
+
+  const badgeWidth = Math.max(24, Math.round(rank.length * 6.5 + 12));
+  const badgeX = (110 - badgeWidth) / 2;
+
+  return `
+    ${defs}
+    ${tierAccents}
+    <circle cx="55" cy="42" r="18" stroke="url(#${gradientId})" stroke-width="1.25" stroke-opacity="0.45"/>
+    <circle cx="55" cy="42" r="15.5" fill="url(#${gradientId})" fill-opacity="0.14"/>
+    ${emblemVector}
+    <rect x="${badgeX}" y="55" width="${badgeWidth}" height="14" rx="7" fill="${theme.ICON_CIRCLE}" stroke="url(#${gradientId})" stroke-width="1.2"/>
+    <text x="55" y="65" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="8.5" font-weight="700" letter-spacing="0.4" fill="${rankColor}">${rank}</text>
+  `;
+};
+
+export const getModernNextRankBar = (
+  title: string,
+  percentage: number,
+  color: string,
+): string => {
+  const maxWidth = 82;
+  const safeId = title.replace(/[^a-zA-Z0-9_-]/g, "");
+  const targetWidth = (maxWidth * Math.max(0, Math.min(1, percentage))).toFixed(
+    2,
+  );
+  return `
+    <style>
+    @keyframes ${safeId}ModernRankAnimation {
+      from {
+        width: 0px;
+      }
+      to {
+        width: ${targetWidth}px;
+      }
+    }
+    #${safeId}-modern-rank-progress {
+      animation: ${safeId}ModernRankAnimation 0.9s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    }
+    </style>
+    <rect
+      x="14"
+      y="100"
+      rx="2"
+      width="${maxWidth}"
+      height="4"
+      opacity="0.2"
+      fill="${color}"
+    />
+    <rect
+      id="${safeId}-modern-rank-progress"
+      x="14"
+      y="100"
+      rx="2"
+      height="4"
+      fill="${color}"
+    />
+  `;
+};

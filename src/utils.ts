@@ -48,6 +48,12 @@ export function abridgeScore(score: number): string {
   return (Math.sign(score) * Math.abs(score)).toString() + "pt";
 }
 
+export type TrophyStyle = "classic" | "modern";
+
+export function parseStyle(value: string): TrophyStyle {
+  return value.trim().toLowerCase() === "modern" ? "modern" : "classic";
+}
+
 const HOUR_IN_MILLISECONDS = 60 * 60 * 1000;
 
 export const CONSTANTS = {
@@ -61,6 +67,7 @@ export const CONSTANTS = {
   DEFAULT_MARGIN_H: 0,
   DEFAULT_NO_BACKGROUND: false,
   DEFAULT_NO_FRAME: false,
+  DEFAULT_STYLE: "classic" as TrophyStyle,
   DEFAULT_GITHUB_API: "https://api.github.com/graphql",
   DEFAULT_GITHUB_RETRY_DELAY: 500,
   REVALIDATE_TIME: HOUR_IN_MILLISECONDS * 6,
