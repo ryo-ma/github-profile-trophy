@@ -3,10 +3,11 @@ import "https://deno.land/x/dotenv@v0.5.0/load.ts";
 const username = Deno.args[0];
 const outputPath = Deno.args[1] ?? "./assets/trophy.svg";
 const themeName = Deno.args[2] ?? "default";
+const styleName = Deno.args[3] ?? "classic";
 
 if (!username) {
   console.error(
-    "Usage: deno run --allow-net --allow-env --allow-read --allow-write ./render_svg.ts USERNAME [OUTPUT_PATH] [THEME]",
+    "Usage: deno run --allow-net --allow-env --allow-read --allow-write ./render_svg.ts USERNAME [OUTPUT_PATH] [THEME] [STYLE]",
   );
   Deno.exit(1);
 }
@@ -14,6 +15,7 @@ if (!username) {
 import { GithubApiService } from "./src/Services/GithubApiService.ts";
 import { Card } from "./src/card.ts";
 import { COLORS } from "./src/theme.ts";
+import { parseStyle } from "./src/utils.ts";
 
 async function main() {
   console.log("Starting trophy render...");
@@ -54,6 +56,7 @@ async function main() {
     marginHeight,
     noBackground,
     noFrame,
+    parseStyle(styleName),
   );
   const theme = (COLORS as any)[themeName] ?? (COLORS as any).default;
   const svg = card.render(userInfo, theme);

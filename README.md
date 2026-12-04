@@ -77,7 +77,8 @@ These are endpoints provided by volunteers. Please use these in moderation.
   [DevomB](https://github.com/DevomB/Github-Trophies)
 - [https://github-profile-trophy-unserori.vercel.app/](https://github-profile-trophy-unserori.vercel.app/)
   by [unSerori](https://github.com/unSerori)
-- [https://github-trophy-jagratadeb.vercel.app](https://github-trophy-jagratadeb.vercel.app) by [Jagrata Deb](https://github.com/jagratadeb)
+- [https://github-trophy-jagratadeb.vercel.app](https://github-trophy-jagratadeb.vercel.app)
+  by [Jagrata Deb](https://github.com/jagratadeb)
 
 # Quick Start
 
@@ -154,6 +155,7 @@ conditions, I will consider adding a trophy. I am waiting for contributions.
 - [margin-h](#margin-height)
 - [no-bg](#transparent-background)
 - [no-frame](#hide-frames)
+- [style](#style)
 
 ## Filter by titles
 
@@ -590,6 +592,16 @@ https://github-profile-trophy.vercel.app/?username=ryo-ma&no-frame=true
 <p align="center">
   <img width="936" src="https://github.com/user-attachments/assets/54de15a3-d907-4a50-8117-170aae74d1cd">
 </p>
+
+## Style
+
+You can switch to the redesigned modern trophy card style.\
+`Available value: classic | modern`\
+`Default: style=classic`
+
+```
+https://github-profile-trophy.vercel.app/?username=ryo-ma&style=modern
+```
 
 ## Generate an svg file localy
 

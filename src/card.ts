@@ -2,6 +2,7 @@ import { UserInfo } from "./user_info.ts";
 import { TrophyList } from "./trophy_list.ts";
 import { Trophy } from "./trophy.ts";
 import { Theme } from "./theme.ts";
+import { CONSTANTS, TrophyStyle } from "./utils.ts";
 
 export class Card {
   private width = 0;
@@ -16,6 +17,7 @@ export class Card {
     private marginHeight: number,
     private noBackground: boolean,
     private noFrame: boolean,
+    private style: TrophyStyle = CONSTANTS.DEFAULT_STYLE,
   ) {
     this.width = panelSize * this.maxColumn +
       this.marginWidth * (this.maxColumn - 1);
@@ -92,6 +94,7 @@ export class Card {
             this.panelSize,
             this.noBackground,
             this.noFrame,
+            this.style,
           );
       },
       "",

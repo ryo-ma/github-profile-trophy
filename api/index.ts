@@ -1,5 +1,5 @@
 import { Card } from "../src/card.ts";
-import { CONSTANTS, parseParams } from "../src/utils.ts";
+import { CONSTANTS, parseParams, parseStyle } from "../src/utils.ts";
 import { COLORS, Theme } from "../src/theme.ts";
 import { Error400 } from "../src/error_page.ts";
 import "@std/dotenv/load";
@@ -118,6 +118,9 @@ async function app(req: Request): Promise<Response> {
     "no-frame",
     CONSTANTS.DEFAULT_NO_FRAME,
   );
+  const style = parseStyle(
+    params.getStringValue("style", CONSTANTS.DEFAULT_STYLE),
+  );
   const titles: Array<string> = params.getAll("title").flatMap((r) =>
     r.split(",")
   ).map((r) => r.trim());
@@ -159,6 +162,7 @@ async function app(req: Request): Promise<Response> {
       paddingHeight,
       noBackground,
       noFrame,
+      style,
     ).render(userInfo, theme),
     {
       headers: defaultHeaders,
