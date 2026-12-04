@@ -79,6 +79,7 @@ These are endpoints provided by volunteers. Please use these in moderation.
   by [unSerori](https://github.com/unSerori)
 - [https://github-profile-trophy.derekyuan.co.uk/](https://github-profile-trophy.derekyuan.co.uk/)
   by [derekyuan1000](https://github.com/derekyuan1000)
+- [https://github-trophy-jagratadeb.vercel.app](https://github-trophy-jagratadeb.vercel.app) by [Jagrata Deb](https://github.com/jagratadeb)
 
 # Quick Start
 
