@@ -18,10 +18,7 @@ Deno.test("requestGithubData sends query and variables as the POST body", async 
 
     assertEquals(post.calls.length, 1);
     const [, data] = post.calls[0].args;
-    // Regression check: soxa.post(url, data, config) uses the explicit
-    // `data` argument over `config.data` when merging, so the actual
-    // request body must be passed as the 2nd argument, not nested
-    // inside the 3rd (config) argument.
+    // Pass the body as soxa's `data` argument rather than through config.data.
     assertEquals(data, {
       query: "query { viewer { login } }",
       variables: { username: "test" },

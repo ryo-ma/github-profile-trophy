@@ -627,7 +627,7 @@ Usage:
     no-bg: false
     no-frame: false
     title: Stars,-Followers
-    rank: -C,-B
+    rank: "-?" # hide trophies you haven't earned yet
 ```
 
 ## Self-hosting on Vercel
